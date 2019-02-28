@@ -1,3 +1,4 @@
+***
 1.数据库连接说明
   IP地址：123.206.53.143
   端口：3306
@@ -24,7 +25,7 @@ CREATE TABLE `member` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`nick_name`)
 ) 
-***
+
 
       member_auths表：关联member表，保存用户的登录方式（微信或手机号等），登录密码（身份凭证），token。
 
