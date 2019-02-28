@@ -29,7 +29,7 @@
   `id` bigint(20) NOT NULL,
   `member_id` bigint(20) NOT NULL COMMENT '关联member表的id',
   `identity_type` varchar(20) NOT NULL COMMENT '登录类型',
-  `identifier` varchar(150) DEFAULT NULL COMMENT '身份的唯一标识',
+  `identifier` varchar(150) DEFAULT NULL COMMENT '登录账号',
   `credential` varchar(150) DEFAULT NULL COMMENT '密码凭证',
   PRIMARY KEY (`id`)
 )
