@@ -33,3 +33,24 @@
   `credential` varchar(150) DEFAULT NULL COMMENT '密码凭证',
   PRIMARY KEY (`id`)
 )
+
+  2)朋友圈发布动态的相关表
+    member_friend表：用户和好友的关系表
+ CREATE TABLE `member_friend` (
+  `id` bigint(20) NOT NULL,
+  `member_id` bigint(20) DEFAULT NULL,
+  `friend_id` bigint(20) DEFAULT NULL,
+  `create_time` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+   p_friend_share_message表：用户分享的动态内容表
+ CREATE TABLE `p_friend_share_message` (
+  `id` bigint(20) NOT NULL,
+  `member_id` bigint(20) NOT NULL,
+  `content` varchar(500) CHARACTER SET utf8mb4 DEFAULT NULL COMMENT '内容',
+  `images` varchar(500) DEFAULT NULL COMMENT '图片',
+  `location` varchar(100) DEFAULT NULL COMMENT '地址定位',
+  `share_id` bigint(20) unsigned zerofill DEFAULT NULL,
+  `create_time` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
