@@ -22,8 +22,8 @@
   `create_user_id` bigint(20) DEFAULT NULL COMMENT '创建者ID',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `mobile` (`mobile`) USING BTREE
-)
+  UNIQUE KEY `mobile` (`mobile`) USING BTREE )
+
    member_auths表：关联member表，保存用户的登录方式（微信或手机号等），账号，登录密码（身份凭证）.
  CREATE TABLE `member_auths` (
   `id` bigint(20) NOT NULL,
@@ -31,8 +31,7 @@
   `identity_type` varchar(20) NOT NULL COMMENT '登录类型',
   `identifier` varchar(150) DEFAULT NULL COMMENT '登录账号',
   `credential` varchar(150) DEFAULT NULL COMMENT '密码凭证',
-  PRIMARY KEY (`id`)
-)
+  PRIMARY KEY (`id`) )
 
   2)朋友圈发布动态的相关表
     member_friend表：用户和好友的关系表
@@ -41,8 +40,8 @@
   `member_id` bigint(20) DEFAULT NULL,
   `friend_id` bigint(20) DEFAULT NULL,
   `create_time` bigint(20) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
    p_friend_share_message表：用户分享的动态内容表
  CREATE TABLE `p_friend_share_message` (
   `id` bigint(20) NOT NULL,
@@ -52,5 +51,33 @@
   `location` varchar(100) DEFAULT NULL COMMENT '地址定位',
   `share_id` bigint(20) unsigned zerofill DEFAULT NULL,
   `create_time` bigint(20) DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+  p_friend_share_comment表：动态内容的评论表
+ CREATE TABLE `p_friend_share_comment` (
+  `id` bigint(20) NOT NULL,
+  `fsm_id` bigint(20) DEFAULT NULL,
+  `member_id` bigint(20) DEFAULT NULL,
+  `content` varchar(500) DEFAULT NULL,
+  `create_time` bigint(20) DEFAULT NULL,
+  `to_member` bigint(20) DEFAULT NULL COMMENT '被评论的用户',
+  `like_count` int(10) DEFAULT NULL COMMENT '点赞数',
+  `read_count` int(10) DEFAULT NULL COMMENT '阅读量',
+  PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+  p_friend_share_timeline表：发布动态的时间轴表，与人关联
+ CREATE TABLE `p_friend_share_timeline` (
+  `id` bigint(20) NOT NULL,
+  `member_id` bigint(20) NOT NULL,
+  `fsm_id` bigint(20) DEFAULT NULL COMMENT '关联朋友圈分享的消息',
+  `is_own` int(1) unsigned DEFAULT NULL COMMENT '是否是自己的，0否1是',
+  `create_time` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+  p_subscribe表：订阅关注表
+ CREATE TABLE `p_subscribe` (
+  `id` bigint(20) NOT NULL,
+  `member_id` bigint(20) unsigned zerofill DEFAULT NULL COMMENT '发起关注的用户',
+  `subscriber_id` bigint(20) DEFAULT NULL COMMENT '被订阅的用户',
+  `create_time` bigint(20) DEFAULT NULL,
+  PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
