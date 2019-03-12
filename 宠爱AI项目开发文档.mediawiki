@@ -82,3 +82,58 @@
   `create_time` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 3）宠物宝典相关表
+ p_treasure_book_category表：宠物宝典分类
+ CREATE TABLE `p_treasure_book_category` (
+`id` BIGINT ( 20 ) NOT NULL AUTO_INCREMENT COMMENT '宠物宝典分类主键ID',
+`category_name` VARCHAR ( 64 ) NOT NULL COMMENT '宠物宝典分类名称',
+`ico` VARCHAR ( 255 ) NOT NULL COMMENT '分类图标',
+`order_num` INT ( 10 ) NOT NULL DEFAULT '0' COMMENT '分类排序（顺序从小到大）',
+`status` TINYINT ( 2 ) NOT NULL DEFAULT '0' COMMENT '状态（-1 删除 0 正常 1禁用）',
+`count` BIGINT ( 20 ) NOT NULL DEFAULT '0' COMMENT '该类目的浏览量',
+`create_user_id` BIGINT ( 20 ) NOT NULL COMMENT '创建者ID',
+`create_time` datetime NOT NULL COMMENT '创建时间',
+PRIMARY KEY ( `id` ) 
+) ENGINE = INNODB AUTO_INCREMENT = 2 DEFAULT CHARSET = utf8mb4 COMMENT = '宠物宝典分类表';
+
+p_treasure_book_detail表：宠物宝典详情
+CREATE TABLE `p_treasure_book_detail` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '宠物宝典详情ID',
+  `category_id` bigint(20) NOT NULL COMMENT '所属分类',
+  `tittle` varchar(255) NOT NULL COMMENT '宝典详情分类',
+  `cover_pic` varchar(255) NOT NULL COMMENT '封面图片',
+  `author` varchar(32) NOT NULL COMMENT '作者',
+  `detail` longtext NOT NULL COMMENT '宝典详细内容',
+  `status` tinyint(2) NOT NULL COMMENT '状态（0发布 -1删除）',
+  `order_num` int(10) NOT NULL DEFAULT '0' COMMENT '序号（从小到大）',
+  `read_count` bigint(32) NOT NULL DEFAULT '0' COMMENT '阅读数',
+  `like_count` bigint(32) NOT NULL DEFAULT '0' COMMENT '点赞数',
+  `create_user_id` bigint(20) NOT NULL COMMENT '创建者ID',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='宠物宝典的详情';
+
+p_treasure_detail_comment表：宠物宝典评论表
+CREATE TABLE `p_treasure_detail_comment` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '评论ID',
+  `detail_id` bigint(20) NOT NULL COMMENT '宠物宝典ID',
+  `content` text NOT NULL COMMENT '品论内容',
+  `from_openid` varchar(64) NOT NULL COMMENT '评论者openid',
+  `reply_count` bigint(20) NOT NULL DEFAULT '0' COMMENT '回复数',
+  `like_count` bigint(20) DEFAULT NULL COMMENT '点赞数',
+  `status` tinyint(2) DEFAULT '0' COMMENT '状态（0正常 -1屏蔽）',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='宠物宝典评论表';
+
+p_treasure_detail_reply表：宠物宝典回复表
+CREATE TABLE `p_treasure_detail_reply` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '回复表id',
+  `comment_id` bigint(20) NOT NULL COMMENT '评论id',
+  `content` varchar(255) NOT NULL COMMENT '回复内容',
+  `from_openid` varchar(64) NOT NULL COMMENT '回复用户id',
+  `to_openid` varchar(64) NOT NULL COMMENT '回复目标id',
+  `like_count` bigint(20) DEFAULT NULL COMMENT '点赞数',
+  `status` tinyint(2) DEFAULT '0' COMMENT '状态（0正常 -1屏蔽）',
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COMMENT='宠物宝典回复表';
