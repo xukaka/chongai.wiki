@@ -81,3 +81,4 @@
   `subscriber_id` bigint(20) DEFAULT NULL COMMENT '被订阅的用户',
   `create_time` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+3）宠物宝典相关表
