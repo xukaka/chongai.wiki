@@ -33,7 +33,7 @@
 3) 动态资讯分页接口
    接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/list
    请求方式：post 
-   参数示例：
+   参数：
         "page":1, //当前页
         "size":10, //每页大小
         "memberId":1  //用户id
@@ -57,4 +57,53 @@
     "size": 10,
     "page": 1 }
 
-     
+4) 动态资讯明细接口
+   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/info
+   请求方式：get
+   参数：
+      id   long  资讯id
+   成功结果：
+     {
+    "msg": "success",
+    "code": 0,
+    "data": {
+        "id": 2,
+        "memberId": 1,
+        "content": "测试",
+        "images": "http;//www.baidu.com",
+        "lnt": "130.8",
+        "lat": "120.0",
+        "location": "北京",
+        "shareId": null,
+        "createTime": 1552484349513
+    } }
+
+5）动态资讯删除接口
+   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/delete
+   请求方式：get
+   参数：
+      id long  资讯id
+   返回结果：
+   {
+    "msg": "success",
+    "code": 0
+   }
+
+6）动态资讯保存接口
+   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/save
+   请求接口： post
+   参数示例：
+    {
+     "content": "string",
+     "title":"stirng",
+     "images": "string",
+     "lat": "string",
+     "lnt": "string",
+     "location": "string",
+     "memberId": 0
+   }
+   返回结果：
+    {
+     "msg": "success",
+     "code": 0
+    }
