@@ -29,3 +29,33 @@
       “code”：0，
       “msg”：“success”
     }
+
+3) 动态资讯分页接口
+   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/list
+   请求方式：post 
+   参数示例：
+        "page":1, //当前页
+        "size":10, //每页大小
+        "memberId":1  //用户id
+   成功结果： 
+     {
+    "msg": "success",
+    "code": 0,
+    "data": [
+        {
+            "id": 2,
+            "memberId": 1,
+            "content": "测试",
+            "images": "http;//www.baidu.com",
+            "lnt": "130.8",
+            "lat": "120.0",
+            "location": "北京",
+            "shareId": null,
+            "createTime": 1552484349513
+        }
+    ],
+    "size": 3,
+    "page": 1
+}
+
+     
