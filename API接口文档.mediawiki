@@ -31,12 +31,12 @@
     }
 
 3) 动态资讯分页接口
-   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/list
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/message/list
    请求方式：post 
    参数：
-        "page":1, //当前页
-        "size":10, //每页大小
-        "memberId":1  //用户id
+        page      long   当前页从1开始
+        size      long   每页大小默认10
+        memberId  long   用户id
    成功结果： 
      {
     "msg": "success",
@@ -58,7 +58,7 @@
     "page": 1 }
 
 4) 动态资讯明细接口
-   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/info
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/message/info
    请求方式：get
    参数：
       id   long  资讯id
@@ -79,7 +79,7 @@
     } }
 
 5）动态资讯删除接口
-   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/delete
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/message/delete
    请求方式：get
    参数：
       id long  资讯id
@@ -90,7 +90,7 @@
    }
 
 6）动态资讯保存接口
-   接口地址：https://pet.fangzheng.fun/pet/app/friendShareMessage/save
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/message/save
    请求接口： post
    参数示例：
     {
@@ -104,6 +104,116 @@
    }
    返回结果：
     {
+     "msg": "success",
+     "code": 0
+    }
+
+7) 评论分页接口
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/comment/list
+   请求方式：post
+   参数：
+       page      long   当前页从1开始
+       size      long   每页大小默认10
+       fsmId     long   动态资讯id
+   返回结果：
+   {
+    "msg": "success",
+    "code": 0,
+    "data": [
+        {
+            "id": 1,
+            "fsmId": 2,
+            "memberId": null,
+            "memberName": "admin",
+            "memberAvatar": "用户头像地址",
+            "content": "写的很好",
+            "parentId": null,
+            "createTime": null,
+            "likeCount": 3,    //点赞数
+            "readCount": 2,    //阅读数（暂时无用）
+            "subComment": [
+                {
+                    "id": 2,
+                    "fsmId": 2,
+                    "memberId": null,
+                    "memberName": null,
+                    "memberAvatar": null,
+                    "content": "你说的有道理",
+                    "parentId": null,
+                    "createTime": null,
+                    "likeCount": null,
+                    "readCount": null,
+                    "subComment": null
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "fsmId": 2,
+            "memberId": null,
+            "memberName": null,
+            "memberAvatar": null,
+            "content": "你们都是扯淡",
+            "parentId": null,
+            "createTime": null,
+            "likeCount": null,
+            "readCount": null,
+            "subComment": null
+        }
+    ],
+    "size": 10,
+    "page": 1
+   }
+
+8）评论详细接口
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/comment/info
+   请求方式：get
+   参数：
+       id      long  评论id
+   返回结果：
+   {
+    "msg": "success",
+    "code": 0,
+    "data": {
+        "id": 1,
+        "fsmId": 2,
+        "memberId": 1,
+        "content": "写的很好",
+        "createTime": null,
+        "toMember": 3,
+        "parentId": null,
+        "likeCount": 3,
+        "readCount": 2
+     }
+   }
+
+9）评论添加接口
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/comment/save
+   请求方式：post
+   参数：
+     {
+       "content": "string",
+       "fsmId": 0,
+       "id": 0,
+       "likeCount": 0,
+       "memberId": 0,
+       "parentId": 0,
+       "readCount": 0,
+       "toMember": 0
+     }
+  返回结果：
+   {
+     "msg": "success",
+     "code": 0
+    }
+
+10）评论删除接口
+   接口地址：https://pet.fangzheng.fun/pet/app/fs/comment/delete
+   请求方式：get
+   参数：
+     id   long   评论id
+  返回结果：
+   {
      "msg": "success",
      "code": 0
     }
